@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techfest 2077: Rise of the Cyborgs</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cyan: #00f5ff;
+  --blue: #0080ff;
+  --violet: #8b00ff;
+  --silver: #c0c8d8;
+  --dark: #020814;
+  --dark2: #060e1f;
+  --dark3: #0a1628;
+  --glass: rgba(0,245,255,0.04);
+  --glass-border: rgba(0,245,255,0.15);
+  --glow-cyan: 0 0 20px rgba(0,245,255,0.4);
+  --glow-violet: 0 0 20px rgba(139,0,255,0.4);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--silver);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2,8,20,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-shadow: var(--glow-cyan);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--violet); }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--silver);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--cyan);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: var(--transition);
+  letter-spacing: 0.1em;
+}
+.nav-cta:hover { background: #fff; box-shadow: var(--glow-cyan); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 2.5rem 4rem;
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 1;
+  pointer-events: none;
+}
+.orb-cyan { width: 600px; height: 600px; background: rgba(0,245,255,0.08); top: -100px; right: -100px; }
+.orb-violet { width: 500px; height: 500px; background: rgba(139,0,255,0.07); bottom: -100px; left: 10%; }
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+h1.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.hero-title .line1 {
+  display: block;
+  color: #fff;
+}
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--silver);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+  line-height: 1.7;
+}
+.hero-subtitle .typed-cursor {
+  color: var(--cyan);
+  animation: blink 1s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dark);
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  border: none;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  letter-spacing: 0.1em;
+  transition: var(--transition);
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,255,0.4); }
+.btn-secondary {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid rgba(0,245,255,0.4);
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: var(--transition);
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-secondary:hover { background: rgba(0,245,255,0.08); border-color: var(--cyan); box-shadow: var(--glow-cyan); }
+.hero-badges {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--silver);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.5;transform:scale(1.4)}
+}
+.hero-visual {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 50%;
+  max-width: 700px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.hero-svg-wrap { width: 100%; }
+
+/* SECTIONS */
+section { padding: 6rem 2.5rem; position: relative; }
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-desc {
+  color: var(--silver);
+  max-width: 580px;
+  font-size: 0.97rem;
+  opacity: 0.8;
+  line-height: 1.75;
+}
+.divider-line {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  margin-bottom: 1.5rem;
+}
+
+/* ABOUT */
+#about { background: var(--dark2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-visual {
+  position: relative;
+  height: 480px;
+}
+.about-svg-container {
+  width: 100%; height: 100%;
+  position: relative;
+}
+.about-svg-container svg {
+  width: 100%; height: 100%;
+}
+.about-badge {
+  position: absolute;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  border-radius: 4px;
+}
+.about-badge.b1 { bottom: 30px; left: 10px; }
+.about-badge.b2 { top: 30px; right: 10px; }
+.about-text { padding: 1rem 0; }
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.about-stat {
+  padding: 1.25rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+}
+.about-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.about-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+/* ENHANCEMENTS */
+#enhancements { overflow: hidden; }
+.enhancements-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.enhancements-header .section-desc { margin: 0 auto; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.enhance-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: default;
+  backdrop-filter: blur(8px);
+}
+.enhance-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.enhance-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,245,255,0.06) 0%, transparent 70%);
+  opacity: 0;
+  transition: var(--transition);
+}
+.enhance-card:hover {
+  border-color: rgba(0,245,255,0.35);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-cyan);
+}
+.enhance-card:hover::before { opacity: 1; }
+.enhance-card:hover::after { opacity: 1; }
+.card-icon {
+  width: 52px; height: 52px;
+  margin-bottom: 1.25rem;
+}
+.card-icon svg { width: 100%; height: 100%; }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--silver);
+  opacity: 0.75;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  border: 1px solid rgba(0,245,255,0.25);
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  display: inline-block;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.card-number {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: rgba(0,245,255,0.04);
+  line-height: 1;
+}
+
+/* INNOVATION SHOWCASE */
+#showcase { background: var(--dark2); }
+.showcase-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.showcase-card {
+  background: var(--dark3);
+  border: 1px solid rgba(139,0,255,0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+.showcase-card:hover {
+  border-color: rgba(139,0,255,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(139,0,255,0.15);
+}
+.showcase-img {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.showcase-img svg { width: 100%; height: 100%; }
+.showcase-body { padding: 1.5rem; }
+.showcase-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.showcase-desc {
+  font-size: 0.85rem;
+  color: var(--silver);
+  opacity: 0.7;
+  line-height: 1.6;
+}
+.showcase-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.showcase-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--violet);
+  border: 1px solid rgba(139,0,255,0.3);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.showcase-year {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--silver);
+  opacity: 0.5;
+}
+
+/* FLEET */
+#fleet {
+  overflow: hidden;
+}
+.fleet-header { text-align: center; margin-bottom: 4rem; }
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.fleet-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.fleet-card:hover {
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 0 40px rgba(0,245,255,0.1);
+}
+.fleet-img {
+  height: 180px;
+  position: relative;
+  background: var(--dark3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.fleet-img svg { width: 80%; height: 80%; }
+.fleet-body { padding: 1.25rem; }
+.fleet-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.fleet-class {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+.fleet-specs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.fleet-spec {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--silver);
+  opacity: 0.6;
+}
+.fleet-spec strong {
+  color: var(--silver);
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+/* TIMELINE */
+#timeline { background: var(--dark2); }
+.timeline-header { text-align: center; margin-bottom: 5rem; }
+.timeline-track {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--cyan), var(--violet), transparent);
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  margin-bottom: 3rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.timeline-item.visible { opacity: 1; transform: translateY(0); }
+.timeline-item:nth-child(odd) .tl-content { grid-column: 1; text-align: right; padding-right: 2.5rem; }
+.timeline-item:nth-child(odd) .tl-spacer { grid-column: 2; }
+.timeline-item:nth-child(odd) .tl-empty { grid-column: 3; }
+.timeline-item:nth-child(even) .tl-empty { grid-column: 1; }
+.timeline-item:nth-child(even) .tl-spacer { grid-column: 2; }
+.timeline-item:nth-child(even) .tl-content { grid-column: 3; padding-left: 2.5rem; }
+.tl-dot {
+  grid-column: 2;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(0,245,255,0.15), var(--glow-cyan);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.tl-year {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 0.25rem;
+}
+.tl-event {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.04em;
+}
+.tl-desc {
+  font-size: 0.82rem;
+  color: var(--silver);
+  opacity: 0.65;
+  line-height: 1.6;
+}
+.tl-content {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  position: relative;
+}
+.tl-spacer { position: relative; display: flex; align-items: center; justify-content: center; }
+
+/* STATS */
+#stats {
+  background: var(--dark);
+}
+.stats-header { text-align: center; margin-bottom: 4rem; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(0,245,255,0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.stat-item {
+  background: var(--dark);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.stat-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,245,255,0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: var(--transition);
+}
+.stat-item:hover::before { opacity: 1; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: var(--glow-cyan);
+}
+.stat-suffix {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--violet);
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+/* TESTIMONIALS */
+#testimonials { background: var(--dark2); }
+.testimonials-header { text-align: center; margin-bottom: 4rem; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 0.5rem; right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  color: var(--cyan);
+  opacity: 0.05;
+  line-height: 1;
+}
+.testimonial-card:hover {
+  border-color: rgba(0,245,255,0.3);
+  box-shadow: var(--glow-cyan);
+}
+.testimonial-scanline {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: scanline 4s ease-in-out infinite;
+}
+@keyframes scanline {
+  0%,100%{opacity:0.3;transform:scaleX(0.3)}
+  50%{opacity:1;transform:scaleX(1)}
+}
+.testimonial-text {
+  font-size: 0.9rem;
+  color: var(--silver);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.testimonial-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.testimonial-avatar svg { width: 100%; height: 100%; }
+.testimonial-name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.testimonial-role {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  opacity: 0.7;
+}
+
+/* CTA */
+#cta {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 2.5rem;
+  text-align: center;
+}
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,245,255,0.06) 0%, rgba(139,0,255,0.04) 40%, transparent 70%);
+}
+.cta-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cta-subtitle {
+  font-size: 1rem;
+  color: var(--silver);
+  opacity: 0.75;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-input-row {
+  display: flex;
+  gap: 0;
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(2,8,20,0.8);
+  backdrop-filter: blur(12px);
+}
+.cta-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.9rem 1.25rem;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  outline: none;
+}
+.cta-input::placeholder { color: var(--silver); opacity: 0.4; }
+.cta-btn {
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  border: none;
+  padding: 0.9rem 1.5rem;
+  color: var(--dark);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.cta-btn:hover { opacity: 0.85; }
+.cta-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--silver);
+  opacity: 0.4;
+  letter-spacing: 0.1em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid var(--glass-border);
+  padding: 3rem 2.5rem 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+.footer-brand .nav-logo { font-size: 1.2rem; display: block; margin-bottom: 1rem; }
+.footer-brand-desc {
+  font-size: 0.82rem;
+  color: var(--silver);
+  opacity: 0.55;
+  line-height: 1.65;
+  max-width: 260px;
+}
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--silver);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--cyan); opacity: 1; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--silver);
+  opacity: 0.35;
+}
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--silver);
+  font-size: 0.75rem;
+  transition: var(--transition);
+  font-family: var(--font-mono);
+}
+.social-btn:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: var(--glow-cyan); }
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { height: 320px; }
+  .timeline-track::before { left: 24px; }
+  .timeline-item { grid-template-columns: 48px 1fr; }
+  .timeline-item:nth-child(odd) .tl-content,
+  .timeline-item:nth-child(even) .tl-content { grid-column: 2; text-align: left; padding-left: 1.5rem; padding-right: 0; }
+  .timeline-item .tl-empty { display: none; }
+  .tl-spacer { grid-column: 1; justify-content: flex-start; padding-left: 18px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-visual { display: none; }
+  .hero-content { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(2,8,20,0.97);
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .hamburger { display: flex; }
+  section { padding: 4rem 1.25rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .cta-input-row { flex-direction: column; }
+  .cta-btn { text-align: center; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { text-align: center; }
+  .hero-badges { gap: 1rem; }
+  .about-stats { grid-template-columns: 1fr; }
+}
+
+/* PARTICLES CANVAS */
+#hero-canvas { display: block; }
+
+/* TYPEWRITER */
+.typed { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">TECH<span>FEST</span> 2077</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">Origin</a></li>
+    <li><a href="#enhancements">Upgrades</a></li>
+    <li><a href="#showcase">Innovations</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#cta">Join</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">REGISTER NOW</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-glow-orb orb-cyan"></div>
+  <div class="hero-glow-orb orb-violet"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">NOVEMBER 15–17 · 2077 · NEURAL CITY ALPHA</div>
+    <h1 class="hero-title">
+      <span class="line1">RISE OF THE</span>
+      <span class="line2">CYBORGS</span>
+    </h1>
+    <p class="hero-subtitle">
+      <span class="typed" id="typed-text"></span><span class="typed-cursor">|</span>
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">REGISTER NOW</a>
+      <a href="#showcase" class="btn-secondary">EXPLORE TECH</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="dot"></span>LIVE DEMOS</div>
+      <div class="hero-badge"><span class="dot"></span>450+ SPEAKERS</div>
+      <div class="hero-badge"><span class="dot"></span>NEURAL LINK ENABLED</div>
+      <div class="hero-badge"><span class="dot"></span>12,000 ATTENDEES</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" class="hero-svg-wrap">
+      <defs>
+        <radialGradient id="hg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="hg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8b00ff" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#8b00ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0a1628"/>
+          <stop offset="100%" stop-color="#060e1f"/>
+        </linearGradient>
+        <linearGradient id="glowLine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00f5ff"/>
+          <stop offset="100%" stop-color="#8b00ff"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Background glow circles -->
+      <circle cx="300" cy="300" r="220" fill="url(#hg1)"/>
+      <circle cx="300" cy="300" r="180" fill="url(#hg2)"/>
+      <!-- Orbit rings -->
+      <ellipse cx="300" cy="300" rx="200" ry="200" fill="none" stroke="rgba(0,245,255,0.08)" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="160" ry="160" fill="none" stroke="rgba(0,245,255,0.06)" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="240" ry="100" fill="none" stroke="rgba(139,0,255,0.08)" stroke-width="1" transform="rotate(-20,300,300)"/>
+      <!-- Cyborg body: torso -->
+      <rect x="230" y="250" width="140" height="160" rx="16" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+      <!-- Chest energy core -->
+      <circle cx="300" cy="320" r="30" fill="rgba(0,245,255,0.06)" stroke="rgba(0,245,255,0.35)" stroke-width="1.5" filter="url(#glow)"/>
+      <circle cx="300" cy="320" r="18" fill="rgba(0,245,255,0.12)" stroke="rgba(0,245,255,0.6)" stroke-width="1.5"/>
+      <circle cx="300" cy="320" r="8" fill="rgba(0,245,255,0.9)" filter="url(#glow)"/>
+      <!-- Chest panel lines -->
+      <line x1="248" y1="270" x2="352" y2="270" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+      <line x1="248" y1="285" x2="352" y2="285" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+      <rect x="248" y="360" width="104" height="32" rx="4" fill="rgba(0,245,255,0.04)" stroke="rgba(0,245,255,0.12)" stroke-width="1"/>
+      <!-- Head -->
+      <rect x="252" y="155" width="96" height="88" rx="12" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+      <!-- Eyes -->
+      <rect x="267" y="182" width="22" height="14" rx="3" fill="rgba(0,245,255,0.2)" stroke="rgba(0,245,255,0.7)" stroke-width="1" filter="url(#glow)"/>
+      <rect x="311" y="182" width="22" height="14" rx="3" fill="rgba(139,0,255,0.2)" stroke="rgba(139,0,255,0.7)" stroke-width="1" filter="url(#glow)"/>
+      <!-- Eye glow cores -->
+      <rect x="272" y="185" width="12" height="8" rx="2" fill="rgba(0,245,255,0.9)"/>
+      <rect x="316" y="185" width="12" height="8" rx="2" fill="rgba(139,0,255,0.9)"/>
+      <!-- Nose/mouth scanner -->
+      <line x1="296" y1="202" x2="304" y2="202" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+      <line x1="275" y1="213" x2="325" y2="213" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+      <!-- Head details -->
+      <line x1="252" y1="172" x2="348" y2="172" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+      <!-- Neck -->
+      <rect x="278" y="243" width="44" height="12" rx="4" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+      <!-- Left arm -->
+      <rect x="175" y="255" width="52" height="120" rx="10" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+      <rect x="183" y="268" width="36" height="8" rx="2" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+      <rect x="183" y="285" width="36" height="8" rx="2" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+      <!-- Left hand -->
+      <rect x="180" y="375" width="42" height="30" rx="6" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+      <!-- Right arm -->
+      <rect x="373" y="255" width="52" height="120" rx="10" fill="url(#bodyGrad)" stroke="rgba(139,0,255,0.25)" stroke-width="1.5"/>
+      <rect x="381" y="268" width="36" height="8" rx="2" fill="rgba(139,0,255,0.08)" stroke="rgba(139,0,255,0.15)" stroke-width="1"/>
+      <rect x="381" y="285" width="36" height="8" rx="2" fill="rgba(139,0,255,0.08)" stroke="rgba(139,0,255,0.15)" stroke-width="1"/>
+      <!-- Right hand energy -->
+      <rect x="378" y="375" width="42" height="30" rx="6" fill="rgba(139,0,255,0.08)" stroke="rgba(139,0,255,0.4)" stroke-width="1.5" filter="url(#glow)"/>
+      <!-- Legs -->
+      <rect x="242" y="410" width="55" height="100" rx="8" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+      <rect x="303" y="410" width="55" height="100" rx="8" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+      <!-- Knee joints -->
+      <circle cx="269" cy="465" r="8" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+      <circle cx="330" cy="465" r="8" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+      <!-- Feet -->
+      <rect x="236" y="510" width="67" height="18" rx="5" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+      <rect x="297" y="510" width="67" height="18" rx="5" fill="url(#bodyGrad)" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+      <!-- Shoulder pads -->
+      <ellipse cx="210" cy="258" rx="28" ry="18" fill="rgba(0,245,255,0.06)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+      <ellipse cx="390" cy="258" rx="28" ry="18" fill="rgba(139,0,255,0.06)" stroke="rgba(139,0,255,0.25)" stroke-width="1.5"/>
+      <!-- Floating HUD elements -->
+      <rect x="80" y="180" width="90" height="50" rx="4" fill="rgba(0,245,255,0.04)" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+      <text x="88" y="198" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,245,255,0.6)">NEURAL LINK</text>
+      <text x="88" y="212" font-family="'Share Tech Mono'" font-size="10" fill="rgba(0,245,255,0.9)" font-weight="bold">ACTIVE</text>
+      <text x="88" y="224" font-family="'Share Tech Mono'" font-size="7" fill="rgba(0,245,255,0.4)">SIG: 99.7%</text>
+      <line x1="170" y1="205" x2="252" y2="205" stroke="rgba(0,245,255,0.2)" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+      <rect x="430" y="200" width="90" height="50" rx="4" fill="rgba(139,0,255,0.04)" stroke="rgba(139,0,255,0.2)" stroke-width="1"/>
+      <text x="438" y="218" font-family="'Share Tech Mono'" font-size="8" fill="rgba(139,0,255,0.6)">BIO STATUS</text>
+      <text x="438" y="232" font-family="'Share Tech Mono'" font-size="10" fill="rgba(139,0,255,0.9)" font-weight="bold">OPTIMAL</text>
+      <text x="438" y="244" font-family="'Share Tech Mono'" font-size="7" fill="rgba(139,0,255,0.4)">PWR: 94.2%</text>
+      <line x1="430" y1="225" x2="348" y2="225" stroke="rgba(139,0,255,0.2)" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <!-- Animated pulse ring -->
+      <circle cx="300" cy="320" r="45" fill="none" stroke="rgba(0,245,255,0.15)" stroke-width="1">
+        <animate attributeName="r" values="45;60;45" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Data stream lines -->
+      <line x1="300" y1="530" x2="300" y2="580" stroke="url(#glowLine)" stroke-width="1" opacity="0.3"/>
+      <g opacity="0.5" filter="url(#glow)">
+        <circle cx="300" cy="145" r="5" fill="rgba(0,245,255,0.6)">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <svg viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#8b00ff" stop-opacity="0.05"/>
+          </linearGradient>
+          <radialGradient id="cityGlow" cx="50%" cy="70%" r="50%">
+            <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="cglow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- City ground glow -->
+        <ellipse cx="250" cy="440" rx="220" ry="40" fill="url(#cityGlow)"/>
+        <!-- Sky background -->
+        <rect x="0" y="0" width="500" height="480" fill="url(#ag1)" rx="12"/>
+        <!-- Stars -->
+        <circle cx="60" cy="30" r="1" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="140" cy="18" r="1.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="210" cy="45" r="1" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="380" cy="22" r="1.5" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="450" cy="40" r="1" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="320" cy="12" r="1" fill="rgba(0,245,255,0.8)"/>
+        <!-- Background city towers -->
+        <rect x="10" y="200" width="40" height="240" fill="rgba(6,14,31,0.9)" rx="3"/>
+        <rect x="55" y="160" width="55" height="280" fill="rgba(6,14,31,0.9)" rx="3"/>
+        <rect x="115" y="220" width="35" height="220" fill="rgba(6,14,31,0.9)" rx="3"/>
+        <rect x="390" y="180" width="55" height="260" fill="rgba(6,14,31,0.9)" rx="3"/>
+        <rect x="450" y="210" width="40" height="230" fill="rgba(6,14,31,0.9)" rx="3"/>
+        <!-- Window grids on far buildings -->
+        <rect x="18" y="210" width="8" height="6" fill="rgba(0,245,255,0.3)" rx="1"/>
+        <rect x="30" y="210" width="8" height="6" fill="rgba(0,245,255,0.15)" rx="1"/>
+        <rect x="18" y="222" width="8" height="6" fill="rgba(0,245,255,0.2)" rx="1"/>
+        <rect x="30" y="222" width="8" height="6" fill="rgba(139,0,255,0.3)" rx="1"/>
+        <rect x="63" y="175" width="10" height="7" fill="rgba(0,245,255,0.2)" rx="1"/>
+        <rect x="79" y="175" width="10" height="7" fill="rgba(0,245,255,0.3)" rx="1"/>
+        <rect x="95" y="175" width="10" height="7" fill="rgba(139,0,255,0.25)" rx="1"/>
+        <!-- Main tall center tower -->
+        <rect x="200" y="90" width="100" height="350" fill="rgba(6,14,31,0.95)" rx="4" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+        <!-- Center tower windows -->
+        <rect x="210" y="110" width="16" height="10" fill="rgba(0,245,255,0.35)" rx="2"/>
+        <rect x="234" y="110" width="16" height="10" fill="rgba(0,245,255,0.2)" rx="2"/>
+        <rect x="258" y="110" width="16" height="10" fill="rgba(139,0,255,0.3)" rx="2"/>
+        <rect x="282" y="110" width="8" height="10" fill="rgba(0,245,255,0.25)" rx="2"/>
+        <rect x="210" y="130" width="16" height="10" fill="rgba(0,245,255,0.15)" rx="2"/>
+        <rect x="234" y="130" width="16" height="10" fill="rgba(0,245,255,0.3)" rx="2"/>
+        <rect x="258" y="130" width="16" height="10" fill="rgba(0,245,255,0.15)" rx="2"/>
+        <rect x="210" y="150" width="16" height="10" fill="rgba(139,0,255,0.3)" rx="2"/>
+        <rect x="234" y="150" width="16" height="10" fill="rgba(0,245,255,0.2)" rx="2"/>
+        <rect x="258" y="150" width="16" height="10" fill="rgba(0,245,255,0.35)" rx="2"/>
+        <!-- Side towers -->
+        <rect x="140" y="150" width="55" height="290" fill="rgba(6,14,31,0.93)" rx="3" stroke="rgba(139,0,255,0.1)" stroke-width="1"/>
+        <rect x="305" y="130" width="55" height="310" fill="rgba(6,14,31,0.93)" rx="3" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+        <!-- Side tower antenna -->
+        <line x1="250" y1="90" x2="250" y2="40" stroke="rgba(0,245,255,0.4)" stroke-width="2"/>
+        <circle cx="250" cy="38" r="4" fill="rgba(0,245,255,0.8)" filter="url(#cglow)">
+          <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Holographic rings around antenna -->
+        <ellipse cx="250" cy="60" rx="20" ry="6" fill="none" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+        <ellipse cx="250" cy="60" rx="30" ry="9" fill="none" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+        <!-- Connecting sky bridges -->
+        <rect x="155" y="230" width="45" height="4" fill="rgba(0,245,255,0.15)" rx="2"/>
+        <rect x="305" y="210" width="45" height="4" fill="rgba(0,245,255,0.15)" rx="2"/>
+        <!-- Hover vehicles -->
+        <g transform="translate(80, 250)">
+          <rect x="0" y="0" width="28" height="10" rx="5" fill="rgba(0,245,255,0.12)" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+          <ellipse cx="14" cy="10" rx="12" ry="3" fill="rgba(0,245,255,0.08)"/>
+          <circle cx="5" cy="5" r="2" fill="rgba(0,245,255,0.9)" filter="url(#cglow)"/>
+          <circle cx="23" cy="5" r="2" fill="rgba(0,245,255,0.9)" filter="url(#cglow)"/>
+          <animateTransform attributeName="transform" type="translate" values="80,250;90,245;80,250" dur="5s" repeatCount="indefinite"/>
+        </g>
+        <g transform="translate(370, 190)">
+          <rect x="0" y="0" width="22" height="8" rx="4" fill="rgba(139,0,255,0.12)" stroke="rgba(139,0,255,0.5)" stroke-width="1"/>
+          <circle cx="4" cy="4" r="2" fill="rgba(139,0,255,0.9)" filter="url(#cglow)"/>
+          <circle cx="18" cy="4" r="2" fill="rgba(139,0,255,0.9)" filter="url(#cglow)"/>
+          <animateTransform attributeName="transform" type="translate" values="370,190;360,185;370,190" dur="6s" repeatCount="indefinite"/>
+        </g>
+        <!-- Ground level glow strip -->
+        <rect x="0" y="430" width="500" height="50" fill="rgba(0,245,255,0.03)" rx="0"/>
+        <line x1="0" y1="432" x2="500" y2="432" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+      </svg>
+      <div class="about-badge b1">[ NEURAL CITY ALPHA · 2077 ]</div>
+      <div class="about-badge b2">[ POPULATION: 2.4B AUGMENTED ]</div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-eyebrow">THE NEW CIVILIZATION</div>
+      <div class="divider-line"></div>
+      <h2 class="section-title">When Humanity <em>Evolved</em> Beyond Limits</h2>
+      <p class="section-desc" style="margin-bottom:1.25rem;">
+        In 2077, the line between human and machine has dissolved into something far more beautiful — a unified intelligence that breathes, thinks, and builds at speeds unimaginable to our ancestors.
+      </p>
+      <p class="section-desc">
+        Techfest 2077 is the world's premier gathering of augmented minds, AI architects, nano-engineers, and the brave pioneers who chose evolution. Three days of raw innovation, live demonstrations, and the future — unveiled.
+      </p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">2.4B</div>
+          <div class="about-stat-label">Augmented Humans</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">99.7%</div>
+          <div class="about-stat-label">Neural Sync Rate</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">∞</div>
+          <div class="about-stat-label">Cognitive Bandwidth</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">2077</div>
+          <div class="about-stat-label">Year of Convergence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENHANCEMENTS -->
+<section id="enhancements">
+  <div class="enhancements-header reveal">
+    <div class="section-eyebrow">CYBERNETIC UPGRADES</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+    <h2 class="section-title">Choose Your <em>Enhancement</em></h2>
+    <p class="section-desc">Six core augmentation systems that define the next epoch of human evolution. Each is a gateway to a capability you were never born with.</p>
+  </div>
+  <div class="cards-grid">
+
+    <div class="enhance-card reveal">
+      <div class="card-number">01</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="24" fill="rgba(0,245,255,0.05)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="12" fill="rgba(0,245,255,0.1)" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="5" fill="rgba(0,245,255,0.9)"/>
+          <line x1="26" y1="2" x2="26" y2="14" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <line x1="26" y1="38" x2="26" y2="50" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <line x1="2" y1="26" x2="14" y2="26" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <line x1="38" y1="26" x2="50" y2="26" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="card-title">Neural Intelligence</div>
+      <p class="card-desc">Direct brain-computer interface achieving 140 teraflops of real-time cognitive processing. Think it, compute it, experience it — simultaneously.</p>
+      <span class="card-tag">TIER 1 UPGRADE</span>
+    </div>
+
+    <div class="enhance-card reveal">
+      <div class="card-number">02</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="26,4 48,38 4,38" fill="rgba(139,0,255,0.05)" stroke="rgba(139,0,255,0.4)" stroke-width="1.5"/>
+          <polygon points="26,14 40,36 12,36" fill="rgba(139,0,255,0.08)" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+          <polygon points="26,22 34,34 18,34" fill="rgba(139,0,255,0.15)" stroke="rgba(139,0,255,0.5)" stroke-width="1"/>
+          <circle cx="26" cy="30" r="3" fill="rgba(139,0,255,0.9)"/>
+        </svg>
+      </div>
+      <div class="card-title">Nano-Tech Armor</div>
+      <p class="card-desc">Adaptive nano-composite mesh that hardens on impact and repairs itself within milliseconds. Invisible until you need it. Indestructible when you do.</p>
+      <span class="card-tag">TIER 2 UPGRADE</span>
+    </div>
+
+    <div class="enhance-card reveal">
+      <div class="card-number">03</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="26" rx="22" ry="14" fill="rgba(0,128,255,0.05)" stroke="rgba(0,128,255,0.35)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="10" fill="rgba(0,128,255,0.08)" stroke="rgba(0,128,255,0.5)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="5" fill="rgba(0,128,255,0.2)" stroke="rgba(0,128,255,0.8)" stroke-width="1"/>
+          <circle cx="26" cy="26" r="2" fill="rgba(0,128,255,1)"/>
+          <line x1="5" y1="26" x2="14" y2="26" stroke="rgba(0,128,255,0.4)" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="38" y1="26" x2="47" y2="26" stroke="rgba(0,128,255,0.4)" stroke-width="1" stroke-dasharray="2,2"/>
+        </svg>
+      </div>
+      <div class="card-title">Augmented Vision</div>
+      <p class="card-desc">360° field of view with infrared, UV, and quantum-spectrum overlays. See through walls, read data streams in the air, track 200 objects simultaneously.</p>
+      <span class="card-tag">TIER 1 UPGRADE</span>
+    </div>
+
+    <div class="enhance-card reveal">
+      <div class="card-number">04</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="16" height="32" rx="8" fill="rgba(0,245,255,0.05)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+          <rect x="22" y="16" width="8" height="6" rx="2" fill="rgba(0,245,255,0.2)"/>
+          <rect x="22" y="28" width="8" height="6" rx="2" fill="rgba(0,245,255,0.2)"/>
+          <line x1="10" y1="26" x2="18" y2="26" stroke="rgba(0,245,255,0.4)" stroke-width="2"/>
+          <line x1="34" y1="26" x2="42" y2="26" stroke="rgba(0,245,255,0.4)" stroke-width="2"/>
+          <circle cx="8" cy="26" r="3" fill="rgba(0,245,255,0.6)"/>
+          <circle cx="44" cy="26" r="3" fill="rgba(0,245,255,0.6)"/>
+        </svg>
+      </div>
+      <div class="card-title">Robotic Mobility</div>
+      <p class="card-desc">Carbon-titanium exo-limb systems with magnetic levitation joints. Zero fatigue, 800kg load capacity, and a stride that covers 12 meters per step.</p>
+      <span class="card-tag">TIER 3 UPGRADE</span>
+    </div>
+
+    <div class="enhance-card reveal">
+      <div class="card-number">05</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="8" fill="rgba(139,0,255,0.1)" stroke="rgba(139,0,255,0.5)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="4" fill="rgba(139,0,255,0.8)"/>
+          <path d="M26,18 Q32,12 38,18" fill="none" stroke="rgba(139,0,255,0.4)" stroke-width="1.5"/>
+          <path d="M26,34 Q20,40 14,34" fill="none" stroke="rgba(139,0,255,0.4)" stroke-width="1.5"/>
+          <path d="M18,26 Q12,20 6,26" fill="none" stroke="rgba(139,0,255,0.3)" stroke-width="1.5"/>
+          <path d="M34,26 Q40,32 46,26" fill="none" stroke="rgba(139,0,255,0.3)" stroke-width="1.5"/>
+          <circle cx="38" cy="18" r="3" fill="rgba(139,0,255,0.6)"/>
+          <circle cx="14" cy="34" r="3" fill="rgba(139,0,255,0.6)"/>
+          <circle cx="6" cy="26" r="3" fill="rgba(139,0,255,0.5)"/>
+          <circle cx="46" cy="26" r="3" fill="rgba(139,0,255,0.5)"/>
+        </svg>
+      </div>
+      <div class="card-title">Quantum Communication</div>
+      <p class="card-desc">Entanglement-based data transmission at speeds exceeding light. No lag. No interception. Pure thought-to-thought communication across any distance.</p>
+      <span class="card-tag">TIER 2 UPGRADE</span>
+    </div>
+
+    <div class="enhance-card reveal">
+      <div class="card-number">06</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26,8 L36,20 L32,20 L32,32 L20,32 L20,20 L16,20 Z" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.4)" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="20" y="32" width="12" height="12" rx="2" fill="rgba(0,245,255,0.06)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+          <line x1="24" y1="34" x2="24" y2="42" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+          <line x1="28" y1="34" x2="28" y2="42" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+          <circle cx="26" cy="20" r="4" fill="rgba(0,245,255,0.5)"/>
+        </svg>
+      </div>
+      <div class="card-title">Bio-Energy Systems</div>
+      <p class="card-desc">Kinetic-to-electrical conversion implants that harvest 3.2kW from every bodily movement. Your heartbeat powers a city block. You are the grid.</p>
+      <span class="card-tag">TIER 3 UPGRADE</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="showcase">
+  <div class="showcase-header reveal">
+    <div class="section-eyebrow">INNOVATION SHOWCASE</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--violet),transparent)"></div>
+    <h2 class="section-title">Technologies That <em>Shatter Reality</em></h2>
+  </div>
+  <div class="showcase-grid">
+
+    <div class="showcase-card reveal">
+      <div class="showcase-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="200" fill="#060e1f"/>
+          <defs>
+            <radialGradient id="sg1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="170" cy="100" r="80" fill="url(#sg1)"/>
+          <!-- Brain network -->
+          <circle cx="170" cy="100" r="50" fill="none" stroke="rgba(0,245,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+          <circle cx="170" cy="100" r="25" fill="rgba(0,245,255,0.06)" stroke="rgba(0,245,255,0.3)" stroke-width="1"/>
+          <!-- Neural nodes -->
+          <circle cx="170" cy="100" r="6" fill="rgba(0,245,255,0.8)"/>
+          <circle cx="140" cy="75" r="5" fill="rgba(0,245,255,0.6)"/>
+          <circle cx="200" cy="75" r="5" fill="rgba(0,245,255,0.6)"/>
+          <circle cx="140" cy="125" r="5" fill="rgba(139,0,255,0.7)"/>
+          <circle cx="200" cy="125" r="5" fill="rgba(139,0,255,0.7)"/>
+          <circle cx="120" cy="100" r="4" fill="rgba(0,128,255,0.6)"/>
+          <circle cx="220" cy="100" r="4" fill="rgba(0,128,255,0.6)"/>
+          <!-- Connections -->
+          <line x1="170" y1="100" x2="140" y2="75" stroke="rgba(0,245,255,0.3)" stroke-width="1"/>
+          <line x1="170" y1="100" x2="200" y2="75" stroke="rgba(0,245,255,0.3)" stroke-width="1"/>
+          <line x1="170" y1="100" x2="140" y2="125" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+          <line x1="170" y1="100" x2="200" y2="125" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+          <line x1="170" y1="100" x2="120" y2="100" stroke="rgba(0,128,255,0.3)" stroke-width="1"/>
+          <line x1="170" y1="100" x2="220" y2="100" stroke="rgba(0,128,255,0.3)" stroke-width="1"/>
+          <!-- Outer ring nodes -->
+          <circle cx="115" cy="65" r="3" fill="rgba(0,245,255,0.4)"/>
+          <circle cx="225" cy="65" r="3" fill="rgba(0,245,255,0.4)"/>
+          <circle cx="115" cy="135" r="3" fill="rgba(139,0,255,0.4)"/>
+          <circle cx="225" cy="135" r="3" fill="rgba(139,0,255,0.4)"/>
+          <line x1="140" y1="75" x2="115" y2="65" stroke="rgba(0,245,255,0.15)" stroke-width="0.5"/>
+          <line x1="200" y1="75" x2="225" y2="65" stroke="rgba(0,245,255,0.15)" stroke-width="0.5"/>
+          <text x="170" y="170" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,245,255,0.4)">QUANTUM NEURAL MATRIX</text>
+        </svg>
+      </div>
+      <div class="showcase-body">
+        <div class="showcase-title">Quantum Neural Matrix</div>
+        <p class="showcase-desc">A 10,000-qubit neural processing array that replicates human consciousness at 1,000,000x biological speed — the first true digital soul.</p>
+        <div class="showcase-meta">
+          <span class="showcase-badge">QUANTUM</span>
+          <span class="showcase-year">REVEAL: NOV 15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-card reveal">
+      <div class="showcase-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="200" fill="#060e1f"/>
+          <!-- Holographic grid -->
+          <defs>
+            <radialGradient id="sg2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#8b00ff" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#8b00ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="170" cy="100" r="80" fill="url(#sg2)"/>
+          <!-- City hologram -->
+          <rect x="130" y="130" width="80" height="50" fill="none" stroke="rgba(139,0,255,0.2)" stroke-width="1"/>
+          <!-- Buildings holographic -->
+          <rect x="138" y="110" width="15" height="70" fill="rgba(139,0,255,0.12)" stroke="rgba(139,0,255,0.4)" stroke-width="1"/>
+          <rect x="160" y="90" width="20" height="90" fill="rgba(139,0,255,0.12)" stroke="rgba(139,0,255,0.5)" stroke-width="1"/>
+          <rect x="187" y="118" width="15" height="62" fill="rgba(139,0,255,0.12)" stroke="rgba(139,0,255,0.4)" stroke-width="1"/>
+          <!-- Holographic rays -->
+          <line x1="170" y1="60" x2="138" y2="120" stroke="rgba(139,0,255,0.1)" stroke-width="0.5"/>
+          <line x1="170" y1="60" x2="202" y2="120" stroke="rgba(139,0,255,0.1)" stroke-width="0.5"/>
+          <!-- Projector -->
+          <circle cx="170" cy="55" r="8" fill="rgba(139,0,255,0.3)" stroke="rgba(139,0,255,0.7)" stroke-width="1.5"/>
+          <circle cx="170" cy="55" r="4" fill="rgba(139,0,255,0.9)"/>
+          <text x="170" y="175" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(139,0,255,0.4)">HOLOGRAPHIC CITY ENGINE</text>
+        </svg>
+      </div>
+      <div class="showcase-body">
+        <div class="showcase-title">Holographic City Engine</div>
+        <p class="showcase-desc">Full-scale urban environments rendered in photonic matter. Cities that exist in pure light — navigable, livable, and instantly reconfigurable.</p>
+        <div class="showcase-meta">
+          <span class="showcase-badge">PHOTONICS</span>
+          <span class="showcase-year">REVEAL: NOV 16</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-card reveal">
+      <div class="showcase-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="200" fill="#060e1f"/>
+          <defs>
+            <radialGradient id="sg3" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#0080ff" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#0080ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="170" cy="100" r="80" fill="url(#sg3)"/>
+          <!-- DNA-like helix -->
+          <path d="M120,60 C140,80 200,80 220,60" fill="none" stroke="rgba(0,128,255,0.5)" stroke-width="2"/>
+          <path d="M120,80 C140,100 200,100 220,80" fill="none" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+          <path d="M120,100 C140,120 200,120 220,100" fill="none" stroke="rgba(0,128,255,0.5)" stroke-width="2"/>
+          <path d="M120,120 C140,140 200,140 220,120" fill="none" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+          <path d="M120,140 C140,160 200,160 220,140" fill="none" stroke="rgba(0,128,255,0.5)" stroke-width="2"/>
+          <!-- Rungs -->
+          <line x1="130" y1="70" x2="210" y2="70" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <line x1="125" y1="90" x2="215" y2="90" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <line x1="130" y1="110" x2="210" y2="110" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <line x1="125" y1="130" x2="215" y2="130" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <line x1="130" y1="150" x2="210" y2="150" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <!-- Data dots -->
+          <circle cx="150" cy="70" r="3" fill="rgba(0,245,255,0.7)"/>
+          <circle cx="190" cy="70" r="3" fill="rgba(0,128,255,0.7)"/>
+          <circle cx="150" cy="110" r="3" fill="rgba(0,245,255,0.7)"/>
+          <circle cx="190" cy="110" r="3" fill="rgba(0,128,255,0.7)"/>
+          <circle cx="150" cy="150" r="3" fill="rgba(0,245,255,0.7)"/>
+          <text x="170" y="175" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,128,255,0.4)">BIO-GENOMIC COMPILER</text>
+        </svg>
+      </div>
+      <div class="showcase-body">
+        <div class="showcase-title">Bio-Genomic Compiler</div>
+        <p class="showcase-desc">Real-time DNA rewriting using CRISPR-X nanobots. Eliminate disease, activate dormant evolution pathways, and reprogram aging at the molecular level.</p>
+        <div class="showcase-meta">
+          <span class="showcase-badge">BIO-TECH</span>
+          <span class="showcase-year">REVEAL: NOV 17</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="fleet-header reveal">
+    <div class="section-eyebrow">GALACTIC FLEET</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+    <h2 class="section-title">Vessels of the <em>New Age</em></h2>
+    <p class="section-desc" style="margin:0 auto;text-align:center;">The ships that carry civilization beyond the solar cradle. Each is an engineering miracle — and a promise.</p>
+  </div>
+  <div class="fleet-grid">
+
+    <div class="fleet-card reveal">
+      <div class="fleet-img">
+        <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="180" fill="#0a1628"/>
+          <defs>
+            <filter id="sf1"><feGaussianBlur stdDeviation="2"/></filter>
+          </defs>
+          <!-- Engine glow -->
+          <ellipse cx="60" cy="90" rx="15" ry="30" fill="rgba(0,245,255,0.3)" filter="url(#sf1)"/>
+          <!-- Main hull -->
+          <polygon points="60,60 220,80 240,90 220,100 60,120 80,90" fill="rgba(6,14,31,0.95)" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+          <!-- Top wing -->
+          <polygon points="120,80 200,60 210,70 140,85" fill="rgba(6,14,31,0.9)" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+          <!-- Bottom wing -->
+          <polygon points="120,100 200,120 210,110 140,95" fill="rgba(6,14,31,0.9)" stroke="rgba(0,245,255,0.2)" stroke-width="1"/>
+          <!-- Cockpit -->
+          <ellipse cx="215" cy="90" rx="20" ry="10" fill="rgba(0,245,255,0.06)" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <!-- Engines -->
+          <circle cx="62" cy="78" r="8" fill="rgba(0,245,255,0.15)" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <circle cx="62" cy="102" r="8" fill="rgba(0,245,255,0.15)" stroke="rgba(0,245,255,0.5)" stroke-width="1.5"/>
+          <circle cx="62" cy="78" r="4" fill="rgba(0,245,255,0.9)"/>
+          <circle cx="62" cy="102" r="4" fill="rgba(0,245,255,0.9)"/>
+          <!-- Hull lines -->
+          <line x1="90" y1="82" x2="200" y2="86" stroke="rgba(0,245,255,0.1)" stroke-width="0.5"/>
+          <line x1="90" y1="90" x2="210" y2="90" stroke="rgba(0,245,255,0.15)" stroke-width="0.5"/>
+          <line x1="90" y1="98" x2="200" y2="94" stroke="rgba(0,245,255,0.1)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">NSV Prometheus</div>
+        <div class="fleet-class">VANGUARD-CLASS INTERCEPTOR</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>SPEED</strong> 0.8c</span>
+          <span class="fleet-spec"><strong>CREW</strong> 12 AUG</span>
+          <span class="fleet-spec"><strong>RANGE</strong> 40 LY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal">
+      <div class="fleet-img">
+        <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="180" fill="#0a1628"/>
+          <defs>
+            <filter id="sf2"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <!-- Engine glow -->
+          <ellipse cx="140" cy="165" rx="60" ry="15" fill="rgba(139,0,255,0.3)" filter="url(#sf2)"/>
+          <!-- Main disk hull -->
+          <ellipse cx="140" cy="90" rx="100" ry="30" fill="rgba(6,14,31,0.95)" stroke="rgba(139,0,255,0.4)" stroke-width="1.5"/>
+          <!-- Upper dome -->
+          <ellipse cx="140" cy="70" rx="50" ry="28" fill="rgba(6,14,31,0.9)" stroke="rgba(139,0,255,0.3)" stroke-width="1.5"/>
+          <!-- Engine pods -->
+          <ellipse cx="60" cy="110" rx="20" ry="8" fill="rgba(6,14,31,0.9)" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+          <ellipse cx="220" cy="110" rx="20" ry="8" fill="rgba(6,14,31,0.9)" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+          <!-- Engine glow cores -->
+          <circle cx="60" cy="112" r="5" fill="rgba(139,0,255,0.7)"/>
+          <circle cx="220" cy="112" r="5" fill="rgba(139,0,255,0.7)"/>
+          <!-- Hull details -->
+          <ellipse cx="140" cy="88" rx="85" ry="20" fill="none" stroke="rgba(139,0,255,0.1)" stroke-width="1"/>
+          <!-- Dome windows -->
+          <circle cx="120" cy="62" r="5" fill="rgba(139,0,255,0.15)" stroke="rgba(139,0,255,0.4)" stroke-width="1"/>
+          <circle cx="140" cy="55" r="6" fill="rgba(139,0,255,0.15)" stroke="rgba(139,0,255,0.5)" stroke-width="1"/>
+          <circle cx="160" cy="62" r="5" fill="rgba(139,0,255,0.15)" stroke="rgba(139,0,255,0.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">NSV Elysium Prime</div>
+        <div class="fleet-class">COLOSSUS-CLASS EXPLORER</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>SPEED</strong> 0.6c</span>
+          <span class="fleet-spec"><strong>CREW</strong> 2,400</span>
+          <span class="fleet-spec"><strong>RANGE</strong> ∞</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal">
+      <div class="fleet-img">
+        <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="180" fill="#0a1628"/>
+          <defs>
+            <filter id="sf3"><feGaussianBlur stdDeviation="2"/></filter>
+          </defs>
+          <!-- Engine glow -->
+          <ellipse cx="70" cy="90" rx="20" ry="20" fill="rgba(0,128,255,0.25)" filter="url(#sf3)"/>
+          <!-- Spine -->
+          <rect x="70" y="85" width="160" height="10" rx="3" fill="rgba(6,14,31,0.95)" stroke="rgba(0,128,255,0.4)" stroke-width="1.5"/>
+          <!-- Forward section -->
+          <polygon points="200,82 240,90 200,98" fill="rgba(6,14,31,0.95)" stroke="rgba(0,128,255,0.4)" stroke-width="1.5"/>
+          <!-- Cargo rings -->
+          <rect x="100" y="68" width="25" height="44" rx="3" fill="rgba(6,14,31,0.8)" stroke="rgba(0,128,255,0.25)" stroke-width="1"/>
+          <rect x="133" y="68" width="25" height="44" rx="3" fill="rgba(6,14,31,0.8)" stroke="rgba(0,128,255,0.25)" stroke-width="1"/>
+          <rect x="166" y="72" width="20" height="36" rx="3" fill="rgba(6,14,31,0.8)" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <!-- Engine rings -->
+          <circle cx="75" cy="90" r="18" fill="none" stroke="rgba(0,128,255,0.3)" stroke-width="1.5"/>
+          <circle cx="75" cy="90" r="10" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.5)" stroke-width="1.5"/>
+          <circle cx="75" cy="90" r="5" fill="rgba(0,128,255,0.8)"/>
+          <!-- Solar panels -->
+          <rect x="110" y="48" width="40" height="12" rx="2" fill="rgba(0,128,255,0.06)" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+          <rect x="110" y="120" width="40" height="12" rx="2" fill="rgba(0,128,255,0.06)" stroke="rgba(0,128,255,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">NSV Horizon Forge</div>
+        <div class="fleet-class">TITAN-CLASS CONSTRUCTOR</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>SPEED</strong> 0.3c</span>
+          <span class="fleet-spec"><strong>CREW</strong> 8,000</span>
+          <span class="fleet-spec"><strong>PAYLOAD</strong> 8B kg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal">
+      <div class="fleet-img">
+        <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="180" fill="#0a1628"/>
+          <defs>
+            <radialGradient id="sg4" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#8b00ff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="sf4"><feGaussianBlur stdDeviation="2.5"/></filter>
+          </defs>
+          <circle cx="140" cy="90" r="50" fill="url(#sg4)"/>
+          <!-- Sphere hull -->
+          <circle cx="140" cy="90" r="45" fill="rgba(6,14,31,0.9)" stroke="rgba(0,245,255,0.3)" stroke-width="1.5"/>
+          <!-- Rings -->
+          <ellipse cx="140" cy="90" rx="70" ry="20" fill="none" stroke="rgba(0,245,255,0.2)" stroke-width="1.5"/>
+          <ellipse cx="140" cy="90" rx="70" ry="20" fill="none" stroke="rgba(139,0,255,0.15)" stroke-width="1" transform="rotate(60,140,90)"/>
+          <ellipse cx="140" cy="90" rx="70" ry="20" fill="none" stroke="rgba(0,128,255,0.15)" stroke-width="1" transform="rotate(-60,140,90)"/>
+          <!-- Core glow -->
+          <circle cx="140" cy="90" r="18" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+          <circle cx="140" cy="90" r="8" fill="rgba(0,245,255,0.6)" filter="url(#sf4)"/>
+        </svg>
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">NSV Genesis Sphere</div>
+        <div class="fleet-class">SINGULARITY-CLASS COMMAND</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>SPEED</strong> 0.99c</span>
+          <span class="fleet-spec"><strong>CREW</strong> AI CORE</span>
+          <span class="fleet-spec"><strong>RANGE</strong> INFINITE</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="timeline-header reveal">
+    <div class="section-eyebrow">HUMAN EVOLUTION</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+    <h2 class="section-title">The Road to <em>2077</em></h2>
+  </div>
+  <div class="timeline-track">
+
+    <div class="timeline-item">
+      <div class="tl-content">
+        <div class="tl-year">2025</div>
+        <div class="tl-event">AGI Emergence</div>
+        <p class="tl-desc">Artificial general intelligence surpasses human cognition across all measurable domains. The age of augmentation begins.</p>
+      </div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:var(--cyan)"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:#40a0ff"></div></div>
+      <div class="tl-content">
+        <div class="tl-year">2031</div>
+        <div class="tl-event">First Neural Link</div>
+        <p class="tl-desc">Non-invasive brain-computer interfaces achieve commercial scale. 40 million early adopters in Year 1.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-content">
+        <div class="tl-year">2039</div>
+        <div class="tl-event">Nano-Medics Approved</div>
+        <p class="tl-desc">The FDA authorizes nanobotic bloodstream agents. Cancer, aging disorders, and genetic disease effectively eradicated.</p>
+      </div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:#8060ff"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:#a030ff"></div></div>
+      <div class="tl-content">
+        <div class="tl-year">2048</div>
+        <div class="tl-event">Cyborg Rights Act</div>
+        <p class="tl-desc">The United Earth Council recognizes augmented humans as a protected class. A billion citizens now carry implants.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-content">
+        <div class="tl-year">2059</div>
+        <div class="tl-event">Galactic First Contact</div>
+        <p class="tl-desc">The NSV Prometheus returns from Proxima Centauri b with evidence of ancient engineered structures. Humanity is not alone.</p>
+      </div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:#c010ff"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-spacer"><div class="tl-dot" style="background:var(--violet)"></div></div>
+      <div class="tl-content">
+        <div class="tl-year">2077</div>
+        <div class="tl-event">Rise of the Cyborgs</div>
+        <p class="tl-desc">Humanity stands unified — 2.4 billion augmented minds sharing one quantum network. The civilizational epoch of pure potential begins. <strong style="color:var(--cyan)">You are here.</strong></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-header reveal">
+    <div class="section-eyebrow">BY THE NUMBERS</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+    <h2 class="section-title">The Scale of <em>Tomorrow</em></h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="12000">0</span></div>
+      <div class="stat-label">Registered Attendees</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="450">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Global Speakers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="3">0</span></div>
+      <div class="stat-label">Days of Innovation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="200">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Live Tech Demos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="94">0</span><span class="stat-suffix">%</span></div>
+      <div class="stat-label">Attendee Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="48">0</span></div>
+      <div class="stat-label">Countries Represented</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-eyebrow">FROM THE AUGMENTED</div>
+    <div class="divider-line" style="margin:0 auto 1.5rem;background:linear-gradient(90deg,transparent,var(--violet),transparent)"></div>
+    <h2 class="section-title">Words from the <em>Future</em></h2>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-scanline"></div>
+      <p class="testimonial-text">"Attending Techfest 2077 was the moment I realized I had already become something beyond human. The neural sync demos rewired how I think — literally."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">
+          <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42" height="42" fill="rgba(0,245,255,0.08)"/>
+            <circle cx="21" cy="16" r="8" fill="rgba(0,245,255,0.2)" stroke="rgba(0,245,255,0.4)" stroke-width="1"/>
+            <ellipse cx="21" cy="36" rx="14" ry="10" fill="rgba(0,245,255,0.15)" stroke="rgba(0,245,255,0.3)" stroke-width="1"/>
+            <circle cx="19" cy="14" r="2" fill="rgba(0,245,255,0.8)"/>
+            <circle cx="23" cy="14" r="2" fill="rgba(0,245,255,0.8)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="testimonial-name">DR. AIKO NAKAMURA</div>
+          <div class="testimonial-role">Chief Neural Architect, SynapseCorp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-scanline" style="animation-delay:1.5s"></div>
+      <p class="testimonial-text">"The galactic fleet unveiling changed everything. I came as an engineer. I left as a believer. No other event has ever shown me what humanity truly looks like at its best."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">
+          <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42" height="42" fill="rgba(139,0,255,0.08)"/>
+            <circle cx="21" cy="16" r="8" fill="rgba(139,0,255,0.2)" stroke="rgba(139,0,255,0.4)" stroke-width="1"/>
+            <ellipse cx="21" cy="36" rx="14" ry="10" fill="rgba(139,0,255,0.15)" stroke="rgba(139,0,255,0.3)" stroke-width="1"/>
+            <rect x="17" y="13" width="4" height="6" rx="1" fill="rgba(139,0,255,0.8)"/>
+            <rect x="21" y="13" width="4" height="6" rx="1" fill="rgba(139,0,255,0.5)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="testimonial-name">MAJ. ZARA OSEI</div>
+          <div class="testimonial-role">Lead Propulsion Scientist, Orbital Systems</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-scanline" style="animation-delay:3s"></div>
+      <p class="testimonial-text">"My exo-limbs were fitted at Techfest 2076. This year I ran the 100m in 3.2 seconds during the opening ceremony. The crowd went silent — then erupted. That's what this event does."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">
+          <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42" height="42" fill="rgba(0,128,255,0.08)"/>
+            <circle cx="21" cy="16" r="8" fill="rgba(0,128,255,0.2)" stroke="rgba(0,128,255,0.4)" stroke-width="1"/>
+            <ellipse cx="21" cy="36" rx="14" ry="10" fill="rgba(0,128,255,0.15)" stroke="rgba(0,128,255,0.3)" stroke-width="1"/>
+            <line x1="18" y1="13" x2="24" y2="19" stroke="rgba(0,128,255,0.8)" stroke-width="2"/>
+            <line x1="24" y1="13" x2="18" y2="19" stroke="rgba(0,128,255,0.8)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="testimonial-name">ATLAS REYES-MORGAN</div>
+          <div class="testimonial-role">Augmented Athlete & Mobility Pioneer</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-grid"></div>
+  <div class="cta-content reveal">
+    <div class="section-eyebrow" style="text-align:center;justify-content:center;display:flex">BECOME THE FUTURE</div>
+    <h2 class="cta-title">Ready to <em style="font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Upgrade</em> Yourself?</h2>
+    <p class="cta-subtitle">Join 12,000 visionaries, engineers, and augmented minds. Your Neural City Alpha clearance awaits.</p>
+    <div class="cta-input-row">
+      <input type="email" class="cta-input" placeholder="neural_id@2077.net">
+      <button class="cta-btn">INITIALIZE</button>
+    </div>
+    <div class="cta-note">// NO SPAM. FULL NEURAL PRIVACY GUARANTEED. CLEARANCE LEVEL: OPEN</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">TECH<span>FEST</span> 2077</a>
+      <p class="footer-brand-desc">The world's most immersive technology festival. Where human potential meets its next chapter. See you in Neural City Alpha.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Festival</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#enhancements">Enhancements</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#fleet">Galactic Fleet</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">Speaker Portal</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Sponsors</a></li>
+        <li><a href="#">Neural Safety</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Neural Network</a></li>
+        <li><a href="#">Holo-Stream</a></li>
+        <li><a href="#">QuantumNet</a></li>
+        <li><a href="#">CyberCast</a></li>
+        <li><a href="#">Mesh Hub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2077 TECHFEST NEURAL CORP. ALL AUGMENTATIONS RESERVED. CLEARANCE: LEVEL 7</span>
+    <div class="footer-socials">
+      <a href="#" class="social-btn" title="Neural Network">NN</a>
+      <a href="#" class="social-btn" title="QuantumNet">QN</a>
+      <a href="#" class="social-btn" title="HoloStream">HS</a>
+      <a href="#" class="social-btn" title="CyberCast">CC</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- PARTICLES ----
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.speed = Math.random() * 0.3 + 0.05;
+    this.alpha = Math.random() * 0.6 + 0.1;
+    this.color = Math.random() > 0.7 ? '#8b00ff' : '#00f5ff';
+    this.drift = (Math.random() - 0.5) * 0.2;
+  }
+  update() {
+    this.y -= this.speed;
+    this.x += this.drift;
+    if (this.y < -5) { this.y = H + 5; this.x = Math.random() * W; }
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 4;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 180; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ---- TYPEWRITER ----
+const lines = [
+  "Where augmented minds converge to build tomorrow.",
+  "Three days. 450 speakers. The future — unveiled.",
+  "Neural City Alpha. November 15–17, 2077.",
+  "Join 12,000 pioneers at civilization's next edge.",
+];
+let lineIdx = 0, charIdx = 0, deleting = false;
+const typedEl = document.getElementById('typed-text');
+
+function typewriter() {
+  const current = lines[lineIdx];
+  if (!deleting) {
+    typedEl.textContent = current.slice(0, ++charIdx);
+    if (charIdx === current.length) { deleting = true; setTimeout(typewriter, 2200); return; }
+  } else {
+    typedEl.textContent = current.slice(0, --charIdx);
+    if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % lines.length; }
+  }
+  setTimeout(typewriter, deleting ? 30 : 48);
+}
+typewriter();
+
+// ---- SCROLL REVEAL ----
+const reveals = document.querySelectorAll('.reveal');
+const tlItems = document.querySelectorAll('.timeline-item');
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => revealObs.observe(el));
+
+const tlObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); tlObs.unobserve(e.target); }
+  });
+}, { threshold: 0.2 });
+tlItems.forEach(el => tlObs.observe(el));
+
+// ---- COUNTER ----
+const counters = document.querySelectorAll('.counter');
+const cObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = +el.dataset.target;
+      const dur = 1800;
+      const step = target / (dur / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString();
+      }, 16);
+      cObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => cObs.observe(c));
+
+// ---- NAV SCROLL ----
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.background = window.scrollY > 60
+    ? 'rgba(2,8,20,0.95)' : 'rgba(2,8,20,0.7)';
+});
+
+// ---- MOBILE MENU ----
+function toggleMenu() {
+  const links = document.getElementById('nav-links');
+  links.classList.toggle('open');
+}
+
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('nav-links').classList.remove('open');
+  });
+});
+
+// ---- SMOOTH HOVER PARALLAX ON HERO ----
+const hero = document.getElementById('hero');
+const heroContent = hero.querySelector('.hero-content');
+hero.addEventListener('mousemove', (e) => {
+  const rx = (e.clientX / window.innerWidth - 0.5) * 12;
+  const ry = (e.clientY / window.innerHeight - 0.5) * 8;
+  heroContent.style.transform = `translate(${rx * 0.5}px, ${ry * 0.3}px)`;
+});
+hero.addEventListener('mouseleave', () => {
+  heroContent.style.transform = '';
+});
+</script>
+</body>
+</html>
